@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hubungi Kami - DidaktikaAI</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Fonts: Playfair Display (Serif) & Inter (Sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Inter"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#0a0a0a', 
+                            card: '#121212',
+                            border: '#2a2a2a',
+                        },
+                        accent: {
+                            cyan: '#0891b2', 
+                            slate: '#94a3b8'
+                        }
+                    },
+                    animation: {
+                        'grain': 'grain 8s steps(10) infinite',
+                    },
+                    keyframes: {
+                        grain: {
+                            '0%, 100%': { transform: 'translate(0, 0)' },
+                            '10%': { transform: 'translate(-5%, -10%)' },
+                            '90%': { transform: 'translate(-10%, 10%)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #0a0a0a; }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #555; }
+        
+        /* NOISE TEXTURE: Essence dari desain Editorial */
+        .bg-noise {
+            position: fixed;
+            top: -50%; left: -50%; width: 200%; height: 200vh;
+            background: transparent url('http://assets.iceable.com/img/noise-transparent.png') repeat 0 0;
+            animation: grain 8s steps(10) infinite;
+            opacity: 0.04;
+            pointer-events: none;
+            z-index: 50;
+        }
+        
+        .text-balance { text-wrap: balance; }
+    </style>
+</head>
+<body class="bg-brand-dark text-slate-300 font-sans antialiased overflow-x-hidden selection:bg-white selection:text-brand-dark relative">
+
+    <div class="bg-noise"></div>
+
+    <!-- GLOBAL BACKGROUND (Dicerahkan sesuai permintaan: opacity dinaikkan & brightness ditambah) -->
+    <div class="fixed inset-0 z-[-1]">
+        <img 
+            src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?q=80&w=1920&auto=format&fit=crop" 
+            alt="Background Network Kemitraan" 
+            class="w-full h-full object-cover opacity-40 grayscale brightness-75 transition-all duration-1000" 
+        >
+        <!-- Overlay Gradient disesuaikan agar gambar tetap muncul di sisi kanan -->
+        <div class="absolute inset-0 bg-gradient-to-r from-brand-dark via-brand-dark/70 to-transparent"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-transparent to-transparent"></div>
+    </div>
+
+    <!-- NAVBAR -->
+    <nav class="fixed top-0 left-0 right-0 z-40 border-b border-white/5 bg-brand-dark/90 backdrop-blur-md transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-3 group">
+                <div class="w-8 h-8 bg-white text-brand-dark flex items-center justify-center font-serif font-bold text-lg rounded-sm group-hover:rotate-6 transition-transform">
+                    D.
+                </div>
+                <span class="font-serif text-xl text-white tracking-wide">Didaktika<span class="font-sans text-xs uppercase tracking-widest text-slate-500 ml-1">Research</span></span>
+            </a>
+
+            <div class="hidden md:flex items-center gap-10">
+                <a href="index.html" class="text-xs uppercase tracking-widest font-medium text-slate-400 hover:text-white transition-all hover:tracking-[0.2em]">Beranda</a>
+                <a href="cara kerja.html" class="text-xs uppercase tracking-widest font-medium text-slate-400 hover:text-white transition-all hover:tracking-[0.2em]">Cara Kerja</a>
+                <a href="kontak.html" class="text-xs uppercase tracking-widest font-medium text-white border-b border-accent-cyan pb-1">Kontak</a>
+            </div>
+
+            <div class="flex items-center gap-6">
+                <a href="demo.html" class="hidden md:flex items-center gap-2 text-sm font-medium text-white hover:text-accent-cyan transition-colors group">
+                    <span class="border-b border-transparent group-hover:border-accent-cyan pb-0.5">Live Prototype</span>
+                    <i data-lucide="arrow-up-right" class="w-4 h-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"></i>
+                </a>
+                <button class="md:hidden text-white hover:text-accent-cyan transition-colors">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main class="max-w-7xl mx-auto px-6 pt-40 pb-20 relative z-10">
+        
+        <div class="grid lg:grid-cols-12 gap-16 items-start">
+            
+            <!-- LEFT COLUMN: HEADER & INFO -->
+            <div class="lg:col-span-5" data-aos="fade-right">
+                <div class="inline-flex items-center gap-3 mb-8 border-l-2 border-accent-cyan pl-4">
+                    <span class="text-xs font-mono text-accent-cyan uppercase tracking-widest">Inquiry & Partnership</span>
+                </div>
+                
+                <h1 class="font-serif text-5xl md:text-7xl text-white mb-8 leading-[1.1]">
+                    Mulai <br>
+                    <span class="italic text-slate-400">Percakapan.</span>
+                </h1>
+                
+                <p class="text-lg text-slate-400 mb-16 leading-relaxed max-w-md">
+                    Kami tidak sekadar mencari klien, melainkan mitra strategis yang siap mendefinisikan ulang batas-batas pendidikan modern.
+                </p>
+
+                <!-- Information List -->
+                <div class="space-y-12 border-t border-white/10 pt-12">
+                    <div class="group">
+                        <span class="block font-mono text-[10px] text-slate-600 uppercase tracking-widest mb-3">Innovation Lab Jakarta</span>
+                        <!-- Font diubah ke Serif sesuai permintaan -->
+                        <p class="text-white text-2xl font-serif leading-snug">Menara Digital <br>Lt. 40, SCBD</p>
+                        <p class="text-slate-500 text-sm mt-1">Jakarta Selatan, Indonesia 12190</p>
+                    </div>
+
+                    <div class="group">
+                        <span class="block font-mono text-[10px] text-slate-600 uppercase tracking-widest mb-3">Official Inquiries</span>
+                        <!-- Font diubah ke Serif sesuai permintaan -->
+                        <a href="mailto:hello@didaktika.ai" class="block text-white text-2xl font-serif hover:text-accent-cyan transition-colors">hello@didaktika.ai</a>
+                        <a href="mailto:partners@didaktika.ai" class="block text-slate-500 text-sm font-serif hover:text-white transition-colors mt-2 italic">partners@didaktika.ai</a>
+                    </div>
+
+                    <div class="group">
+                        <span class="block font-mono text-[10px] text-slate-600 uppercase tracking-widest mb-3">Social Identity</span>
+                        <div class="flex gap-6 mt-2">
+                            <a href="#" class="text-slate-500 hover:text-white transition-colors"><i data-lucide="twitter" class="w-5 h-5"></i></a>
+                            <a href="#" class="text-slate-500 hover:text-white transition-colors"><i data-lucide="linkedin" class="w-5 h-5"></i></a>
+                            <a href="#" class="text-slate-500 hover:text-white transition-colors"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT COLUMN: FORM -->
+            <div class="lg:col-span-7" data-aos="fade-left" data-aos-delay="200">
+                <div class="bg-brand-card/40 border border-white/10 p-8 md:p-12 relative backdrop-blur-md">
+                    <!-- Subtle corner decoration -->
+                    <div class="absolute -top-px -left-px w-8 h-px bg-accent-cyan"></div>
+                    <div class="absolute -top-px -left-px w-px h-8 bg-accent-cyan"></div>
+
+                    <form class="space-y-10">
+                        <div class="grid md:grid-cols-2 gap-10">
+                            <!-- Input 1 -->
+                            <div class="space-y-2 group">
+                                <label class="block font-mono text-[10px] text-slate-600 uppercase tracking-widest group-focus-within:text-accent-cyan transition-colors">Nama Lengkap</label>
+                                <input type="text" placeholder="John Doe" class="w-full bg-transparent border-b border-white/10 py-3 text-white focus:outline-none focus:border-accent-cyan transition-all placeholder:text-white/5">
+                            </div>
+                            <!-- Input 2 -->
+                            <div class="space-y-2 group">
+                                <label class="block font-mono text-[10px] text-slate-600 uppercase tracking-widest group-focus-within:text-accent-cyan transition-colors">Email Institusi</label>
+                                <input type="email" placeholder="nama@instansi.id" class="w-full bg-transparent border-b border-white/10 py-3 text-white focus:outline-none focus:border-accent-cyan transition-all placeholder:text-white/5">
+                            </div>
+                        </div>
+
+                        <!-- Select -->
+                        <div class="space-y-2 group">
+                            <label class="block font-mono text-[10px] text-slate-600 uppercase tracking-widest group-focus-within:text-accent-cyan transition-colors">Subjek Kemitraan</label>
+                            <div class="relative">
+                                <select class="w-full bg-transparent border-b border-white/10 py-3 text-white focus:outline-none focus:border-accent-cyan transition-all appearance-none cursor-pointer">
+                                    <option class="bg-brand-dark">Penerapan Prototype (Pilot School)</option>
+                                    <option class="bg-brand-dark">Investasi & Pendanaan Riset</option>
+                                    <option class="bg-brand-dark">Liputan Media & Wawancara</option>
+                                    <option class="bg-brand-dark">Lainnya</option>
+                                </select>
+                                <i data-lucide="chevron-down" class="absolute right-0 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500 pointer-events-none"></i>
+                            </div>
+                        </div>
+
+                        <!-- Textarea -->
+                        <div class="space-y-2 group">
+                            <label class="block font-mono text-[10px] text-slate-600 uppercase tracking-widest group-focus-within:text-accent-cyan transition-colors">Detail Pesan</label>
+                            <textarea rows="5" placeholder="Ceritakan bagaimana DidaktikaAI dapat membantu institusi Anda..." class="w-full bg-transparent border border-white/10 p-4 text-white focus:outline-none focus:border-accent-cyan transition-all placeholder:text-white/5 resize-none"></textarea>
+                        </div>
+
+                        <!-- Submit -->
+                        <div class="pt-4">
+                            <button type="submit" class="group flex items-center gap-4 text-white hover:text-accent-cyan transition-colors">
+                                <span class="font-serif text-2xl font-semibold">Kirim Pesan</span>
+                                <div class="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center group-hover:border-accent-cyan group-hover:translate-x-2 transition-all">
+                                    <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                                </div>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                
+                <!-- Footer within content for editorial feel -->
+                <div class="mt-12 flex items-center justify-between text-slate-600 font-mono text-[10px] uppercase tracking-[0.2em]">
+                    <span>Secure Transmission</span>
+                    <span>©2026 DidaktikaAI</span>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- FOOTER (SIMPLE) -->
+    <footer class="border-t border-white/5 py-12 relative z-10 bg-brand-dark">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-2 text-white font-serif text-lg">
+                D. <span class="font-sans text-xs text-slate-500 tracking-widest ml-2">JAKARTA LABS</span>
+            </div>
+            
+            <div class="flex gap-10 text-slate-500 font-mono text-[10px] uppercase tracking-widest">
+                <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+                <a href="#" class="hover:text-white transition-colors">Research Terms</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        lucide.createIcons();
+        AOS.init({ once: true, offset: 50, duration: 1000, easing: 'ease-out-quart' });
+    </script>
+</body>
+</html>

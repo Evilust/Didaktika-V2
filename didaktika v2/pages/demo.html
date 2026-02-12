@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo Hasil DidaktikaAI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['"Outfit"', 'sans-serif'] },
+                    colors: {
+                        brand: { dark: '#020617', card: '#0f172a', surface: '#1e293b', border: 'rgba(255,255,255,0.1)' },
+                        neon: { cyan: '#06b6d4', glow: '#22d3ee', purple: '#a855f7', pink: '#ec4899', green: '#10b981', red: '#ef4444' }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-8px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* --- LOGIKA TAB (PURE CSS) --- */
+        .tab-content { display: none; opacity: 0; transition: opacity 0.3s ease; }
+        
+        #tab-visual:checked ~ .content-container #content-visual { display: block; animation: slideUp 0.5s forwards; }
+        #tab-audio:checked ~ .content-container #content-audio { display: block; animation: slideUp 0.5s forwards; }
+        #tab-kinestetik:checked ~ .content-container #content-kinestetik { display: block; animation: slideUp 0.5s forwards; }
+        
+        /* Styling Tab Aktif - Highlight Effect */
+        #tab-visual:checked ~ .tabs-nav label[for="tab-visual"],
+        #tab-audio:checked ~ .tabs-nav label[for="tab-audio"],
+        #tab-kinestetik:checked ~ .tabs-nav label[for="tab-kinestetik"] {
+            background-color: rgba(34, 211, 238, 0.1);
+            border-color: #22d3ee;
+            color: #ffffff;
+            box-shadow: 0 0 25px rgba(34, 211, 238, 0.15);
+        }
+        
+        #tab-visual:checked ~ .tabs-nav label[for="tab-visual"] .icon-indicator,
+        #tab-audio:checked ~ .tabs-nav label[for="tab-audio"] .icon-indicator,
+        #tab-kinestetik:checked ~ .tabs-nav label[for="tab-kinestetik"] .icon-indicator {
+            color: #22d3ee;
+            transform: scale(1.1);
+        }
+
+        /* --- LOGIKA KUIS --- */
+        .q-correct:checked + label {
+            background-color: rgba(16, 185, 129, 0.1);
+            border-color: #10b981;
+            color: #ffffff;
+        }
+        .q-correct:checked + label .icon-check { display: block; }
+        
+        .q-wrong:checked + label {
+            background-color: rgba(239, 68, 68, 0.1);
+            border-color: #ef4444;
+            color: #ffffff;
+        }
+        .q-wrong:checked + label .icon-x { display: block; }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* CSS Art Detail Diagram */
+        .chloroplast {
+            background: radial-gradient(circle at 30% 30%, #4ade80, #15803d);
+            box-shadow: 0 0 10px rgba(74, 222, 128, 0.3);
+        }
+    </style>
+</head>
+<body class="bg-brand-dark text-slate-300 font-sans min-h-screen flex flex-col items-center selection:bg-neon-glow selection:text-brand-dark overflow-x-hidden">
+
+    <!-- Background Gradients -->
+    <div class="fixed inset-0 z-[-1]">
+        <div class="absolute top-0 left-1/4 w-[500px] h-[500px] bg-neon-purple/5 rounded-full blur-[120px]"></div>
+        <div class="absolute bottom-0 right-1/4 w-[600px] h-[600px] bg-neon-cyan/5 rounded-full blur-[120px]"></div>
+    </div>
+
+    <!-- DISCLAIMER BAR -->
+    <div class="w-full bg-gradient-to-r from-yellow-900/20 via-yellow-500/10 to-yellow-900/20 border-b border-yellow-500/20 text-center py-2 px-4 backdrop-blur-md">
+        <p class="text-[10px] md:text-xs font-bold text-yellow-500 uppercase tracking-widest flex items-center justify-center gap-2">
+            <i data-lucide="info" class="w-3 h-3"></i> Mode Demonstrasi Prototipe
+        </p>
+    </div>
+
+    <div class="max-w-5xl w-full space-y-8 p-6 md:p-12">
+        
+        <!-- HEADER MATERI -->
+        <div class="relative bg-brand-card/50 backdrop-blur-xl border border-brand-border rounded-3xl p-8 md:p-10 shadow-2xl overflow-hidden group">
+            <div class="absolute inset-0 bg-gradient-to-r from-neon-cyan/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
+            
+            <div class="relative z-10 flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+                        <span class="bg-neon-cyan/10 text-neon-cyan text-[10px] font-bold px-3 py-1 rounded-full border border-neon-cyan/20 flex items-center gap-1 uppercase tracking-wider shadow-[0_0_15px_rgba(34,211,238,0.2)]">
+                            <i data-lucide="sparkles" class="w-3 h-3"></i> Neural Synthesis
+                        </span>
+                        <span class="text-slate-500 text-xs font-mono">ID: 8821-X</span>
+                    </div>
+                    <div>
+                        <h1 class="text-3xl md:text-5xl font-extrabold text-white mb-2 tracking-tight">Fotosintesis</h1>
+                        <p class="text-lg text-slate-400 font-light">Proses Pembentukan Makanan pada Tumbuhan</p>
+                    </div>
+                    <div class="flex items-center gap-4 text-xs text-slate-500 border-t border-brand-border pt-4 mt-2">
+                        <span class="flex items-center gap-1.5"><i data-lucide="file-text" class="w-3.5 h-3.5"></i> Sumber: Buku IPA Kls 4</span>
+                        <span class="flex items-center gap-1.5"><i data-lucide="clock" class="w-3.5 h-3.5"></i> Estimasi: 15 Menit</span>
+                    </div>
+                </div>
+                
+                <div class="bg-brand-dark/50 p-4 rounded-2xl border border-brand-border text-center min-w-[100px] backdrop-blur-sm">
+                    <span class="block text-2xl font-bold text-green-400">98%</span>
+                    <span class="text-[10px] text-slate-500 uppercase font-bold tracking-wider">Akurasi</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- CONTROLLER (HIDDEN) -->
+        <input type="radio" id="tab-visual" name="learning_mode" class="hidden" checked>
+        <input type="radio" id="tab-audio" name="learning_mode" class="hidden">
+        <input type="radio" id="tab-kinestetik" name="learning_mode" class="hidden">
+
+        <!-- TABS NAVIGATION (Normal Flow - No Sticky) -->
+        <div class="tabs-nav grid grid-cols-1 md:grid-cols-3 gap-4">
+            <label for="tab-visual" class="cursor-pointer bg-brand-card/80 border border-brand-border hover:bg-white/5 p-4 rounded-2xl flex items-center gap-4 transition-all duration-300 group">
+                <div class="icon-indicator p-3 bg-brand-dark rounded-xl text-slate-400 transition-all duration-300 border border-brand-border group-hover:border-slate-600">
+                    <i data-lucide="eye" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <span class="block font-bold text-lg text-white mb-0.5">Visual</span>
+                    <span class="block text-xs text-slate-500 uppercase tracking-wide">Diagram & Struktur</span>
+                </div>
+            </label>
+            
+            <label for="tab-audio" class="cursor-pointer bg-brand-card/80 border border-brand-border hover:bg-white/5 p-4 rounded-2xl flex items-center gap-4 transition-all duration-300 group">
+                <div class="icon-indicator p-3 bg-brand-dark rounded-xl text-slate-400 transition-all duration-300 border border-brand-border group-hover:border-slate-600">
+                    <i data-lucide="headphones" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <span class="block font-bold text-lg text-white mb-0.5">Audio</span>
+                    <span class="block text-xs text-slate-500 uppercase tracking-wide">Narasi & Podcast</span>
+                </div>
+            </label>
+            
+            <label for="tab-kinestetik" class="cursor-pointer bg-brand-card/80 border border-brand-border hover:bg-white/5 p-4 rounded-2xl flex items-center gap-4 transition-all duration-300 group">
+                <div class="icon-indicator p-3 bg-brand-dark rounded-xl text-slate-400 transition-all duration-300 border border-brand-border group-hover:border-slate-600">
+                    <i data-lucide="flask-conical" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <span class="block font-bold text-lg text-white mb-0.5">Kinestetik</span>
+                    <span class="block text-xs text-slate-500 uppercase tracking-wide">Praktik Langsung</span>
+                </div>
+            </label>
+        </div>
+
+        <!-- CONTENT AREA -->
+        <div class="content-container">
+            
+            <!-- === 1. VISUAL CONTENT === -->
+            <div id="content-visual" class="tab-content space-y-8">
+                <!-- Diagram Card -->
+                <div class="bg-brand-card/50 border border-brand-border rounded-3xl p-1 overflow-hidden backdrop-blur-sm">
+                    <div class="p-4 border-b border-brand-border flex justify-between items-center bg-brand-dark/50">
+                        <h2 class="font-bold text-white flex items-center gap-2 text-sm uppercase tracking-wide">
+                            <span class="w-2 h-2 rounded-full bg-neon-cyan animate-pulse"></span> Penampang Melintang Daun
+                        </h2>
+                    </div>
+                    
+                    <div class="p-10 md:p-16 relative flex flex-col items-center justify-center bg-gradient-to-b from-[#0f281e] to-brand-dark">
+                        <!-- MATAHARI (Animasi Halus) -->
+                        <div class="absolute top-10 right-10 flex flex-col items-center gap-2 animate-float">
+                            <div class="w-16 h-16 bg-yellow-400 rounded-full blur-2xl opacity-30 absolute"></div>
+                            <i data-lucide="sun" class="w-12 h-12 text-yellow-400 relative z-10 fill-yellow-400/20"></i>
+                            <span class="text-[10px] text-yellow-200 uppercase tracking-widest font-bold">Cahaya</span>
+                        </div>
+
+                        <!-- DIAGRAM DAUN (CSS ART REFINED) -->
+                        <div class="relative w-full max-w-lg perspective-1000">
+                            <!-- 1. Epidermis Atas -->
+                            <div class="w-full h-8 bg-green-900/80 border border-green-700/50 rounded-t-2xl mb-1 flex justify-center items-center shadow-lg relative z-20">
+                                <span class="text-[10px] text-green-200 uppercase tracking-widest font-semibold">Epidermis Atas (Pelindung)</span>
+                            </div>
+
+                            <!-- 2. Jaringan Palisade (Main Factory) -->
+                            <div class="flex justify-center gap-2 mb-2 h-40 px-4 py-2 bg-green-900/10 rounded-xl border border-dashed border-green-800/30 relative">
+                                <!-- Cell 1 -->
+                                <div class="w-16 h-full rounded-full border border-green-600/50 bg-green-800/20 relative overflow-hidden group hover:bg-green-800/40 transition-colors">
+                                    <div class="chloroplast w-3 h-3 rounded-full absolute top-4 left-3 animate-pulse"></div>
+                                    <div class="chloroplast w-3 h-3 rounded-full absolute top-10 right-4"></div>
+                                    <div class="chloroplast w-3 h-3 rounded-full absolute bottom-8 left-4"></div>
+                                </div>
+                                <!-- Cell 2 -->
+                                <div class="w-16 h-full rounded-full border border-green-600/50 bg-green-800/20 relative overflow-hidden group hover:bg-green-800/40 transition-colors">
+                                    <div class="chloroplast w-3 h-3 rounded-full absolute top-6 right-3"></div>
+                                    <div class="chloroplast w-3 h-3 rounded-full absolute bottom-12 left-3 animate-pulse"></div>
+                                </div>
+                                <!-- Cell 3 -->
+                                <div class="w-16 h-full rounded-full border border-green-600/50 bg-green-800/20 relative overflow-hidden group hover:bg-green-800/40 transition-colors">
+                                    <div class="chloroplast w-3 h-3 rounded-full absolute top-8 left-4"></div>
+                                    <div class="chloroplast w-3 h-3 rounded-full absolute bottom-4 right-3"></div>
+                                </div>
+                                
+                                <!-- Label Overlay -->
+                                <div class="absolute -left-4 top-1/2 -translate-y-1/2 -translate-x-full pr-4 text-right hidden md:block">
+                                    <p class="text-neon-cyan font-bold text-sm">Jaringan Palisade</p>
+                                    <p class="text-[10px] text-slate-400">Tempat utama fotosintesis</p>
+                                    <div class="h-px w-8 bg-neon-cyan absolute right-0 top-1/2 translate-x-4"></div>
+                                </div>
+                            </div>
+
+                            <!-- 3. Stomata & Epidermis Bawah -->
+                            <div class="w-full h-8 bg-green-900/80 border border-green-700/50 rounded-b-2xl flex justify-center items-end relative z-20">
+                                <div class="absolute bottom-0 w-20 h-6 bg-brand-dark border-x border-t border-green-600 rounded-t-full flex justify-center gap-1 px-1 pt-1 transform translate-y-[1px]">
+                                    <div class="w-full h-full bg-green-800 rounded-tl-full rounded-bl-sm"></div>
+                                    <div class="w-full h-full bg-green-800 rounded-tr-full rounded-br-sm"></div>
+                                </div>
+                                <div class="absolute -bottom-8 flex flex-col items-center">
+                                    <i data-lucide="arrow-up" class="w-4 h-4 text-slate-400 animate-bounce"></i>
+                                    <span class="text-[10px] text-slate-400 uppercase font-bold">CO2 Masuk</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="p-6 bg-brand-dark/30 border-t border-brand-border">
+                        <div class="flex items-start gap-4">
+                            <div class="p-2 bg-neon-cyan/10 rounded-lg text-neon-cyan">
+                                <i data-lucide="info" class="w-5 h-5"></i>
+                            </div>
+                            <p class="text-sm text-slate-400 leading-relaxed">
+                                <strong class="text-white">Analisis Gambar:</strong> Struktur daun dirancang untuk efisiensi. <span class="text-neon-cyan">Jaringan Palisade</span> sengaja berbentuk lonjong dan rapat agar memuat banyak kloroplas (bintik hijau). <span class="text-neon-cyan">Stomata</span> letaknya di bawah untuk mengurangi penguapan berlebih.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Soal Visual -->
+                <div class="bg-brand-card border border-brand-border rounded-3xl p-8 relative overflow-hidden">
+                    <h3 class="font-bold text-white mb-6 flex items-center gap-2">
+                        <span class="bg-neon-cyan text-brand-dark text-xs font-bold px-2 py-0.5 rounded">Latihan</span>
+                        Evaluasi Pemahaman Visual
+                    </h3>
+                    
+                    <div class="space-y-6">
+                        <!-- SOAL 1 -->
+                        <div>
+                            <p class="text-sm text-slate-300 mb-3 font-medium leading-relaxed">1. Mengapa bentuk jaringan palisade lonjong dan memanjang ke bawah?</p>
+                            <div class="grid md:grid-cols-2 gap-3">
+                                <div class="relative">
+                                    <input type="radio" name="qv1" id="qv1-a" class="peer q-correct hidden">
+                                    <label for="qv1-a" class="flex items-center justify-between p-4 rounded-xl border border-brand-border bg-brand-surface hover:bg-white/5 cursor-pointer transition-all duration-300 hover:border-white/20">
+                                        <span class="text-sm">A. Agar memuat lebih banyak kloroplas</span>
+                                        <i data-lucide="check-circle-2" class="icon-check hidden w-5 h-5 text-neon-green"></i>
+                                    </label>
+                                </div>
+                                <div class="relative">
+                                    <input type="radio" name="qv1" id="qv1-b" class="peer q-wrong hidden">
+                                    <label for="qv1-b" class="flex items-center justify-between p-4 rounded-xl border border-brand-border bg-brand-surface hover:bg-white/5 cursor-pointer transition-all duration-300 hover:border-white/20">
+                                        <span class="text-sm">B. Untuk memperkuat struktur daun</span>
+                                        <i data-lucide="x-circle" class="icon-x hidden w-5 h-5 text-neon-red"></i>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- SOAL 2 -->
+                        <div class="border-t border-brand-border pt-6">
+                            <p class="text-sm text-slate-300 mb-3 font-medium">2. Apa fungsi celah Stomata di bagian bawah daun?</p>
+                            <div class="grid md:grid-cols-2 gap-3">
+                                <div class="relative">
+                                    <input type="radio" name="qv2" id="qv2-a" class="peer q-correct hidden">
+                                    <label for="qv2-a" class="flex items-center justify-between p-4 rounded-xl border border-brand-border bg-brand-surface hover:bg-white/5 cursor-pointer transition-all duration-300 hover:border-white/20">
+                                        <span class="text-sm">A. Jalan masuk CO2 & keluar O2</span>
+                                        <i data-lucide="check-circle-2" class="icon-check hidden w-5 h-5 text-neon-green"></i>
+                                    </label>
+                                </div>
+                                <div class="relative">
+                                    <input type="radio" name="qv2" id="qv2-b" class="peer q-wrong hidden">
+                                    <label for="qv2-b" class="flex items-center justify-between p-4 rounded-xl border border-brand-border bg-brand-surface hover:bg-white/5 cursor-pointer transition-all duration-300 hover:border-white/20">
+                                        <span class="text-sm">B. Menyerap air dari udara</span>
+                                        <i data-lucide="x-circle" class="icon-x hidden w-5 h-5 text-neon-red"></i>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- === 2. AUDIO CONTENT === -->
+            <div id="content-audio" class="tab-content space-y-8">
+                <div class="bg-brand-card border border-brand-border rounded-3xl p-8 md:p-12 text-center relative overflow-hidden">
+                    <div class="absolute inset-0 bg-gradient-to-b from-neon-purple/5 to-transparent"></div>
+                    
+                    <div class="w-40 h-40 mx-auto bg-brand-surface rounded-full border-4 border-brand-border flex items-center justify-center shadow-2xl relative mb-8 group">
+                        <div class="absolute inset-0 rounded-full border-2 border-neon-purple/30 animate-[spin_10s_linear_infinite]"></div>
+                        <!-- Playing Indicator -->
+                        <div class="absolute -right-2 top-2 bg-red-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full animate-pulse">LIVE</div>
+                        <i data-lucide="mic" class="w-16 h-16 text-white group-hover:scale-110 transition-transform"></i>
+                    </div>
+
+                    <h2 class="text-3xl font-bold text-white mb-2 tracking-tight">Ep. 1: Perjalanan Air di Xilem</h2>
+                    <p class="text-slate-400 text-sm mb-10">AI Narrator: Suara Alam (Bahasa Indonesia)</p>
+
+                    <!-- Modern Player -->
+                    <div class="bg-brand-dark/50 backdrop-blur-md border border-white/10 rounded-2xl p-6 max-w-lg mx-auto shadow-xl">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-mono text-slate-400">01:20</span>
+                            <span class="text-xs font-mono text-slate-400">04:20</span>
+                        </div>
+                        <div class="h-2 bg-slate-700 rounded-full overflow-hidden w-full cursor-pointer mb-6 group">
+                            <div class="h-full w-1/3 bg-neon-purple relative group-hover:bg-neon-pink transition-colors">
+                                <div class="absolute right-0 top-1/2 -translate-y-1/2 w-3 h-3 bg-white rounded-full shadow opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                            </div>
+                        </div>
+                        <div class="flex justify-center gap-8 items-center">
+                            <button class="text-slate-400 hover:text-white transition-colors"><i data-lucide="skip-back" class="w-6 h-6"></i></button>
+                            <button class="w-14 h-14 bg-white rounded-full flex items-center justify-center text-brand-dark hover:scale-110 transition-transform shadow-[0_0_20px_rgba(255,255,255,0.3)]">
+                                <i data-lucide="pause" class="w-6 h-6 fill-current"></i>
+                            </button>
+                            <button class="text-slate-400 hover:text-white transition-colors"><i data-lucide="skip-forward" class="w-6 h-6"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="bg-brand-card border border-brand-border rounded-3xl p-8">
+                        <h3 class="text-neon-purple text-xs font-bold uppercase mb-4 tracking-wider flex items-center gap-2">
+                            <i data-lucide="highlighter" class="w-4 h-4"></i> Poin Kunci
+                        </h3>
+                        <ul class="space-y-4 text-sm text-slate-300">
+                            <li class="flex gap-3">
+                                <span class="w-1.5 h-1.5 rounded-full bg-neon-purple mt-2 shrink-0"></span>
+                                <p>Xilem berfungsi seperti pipa kapiler yang sangat kecil.</p>
+                            </li>
+                            <li class="flex gap-3">
+                                <span class="w-1.5 h-1.5 rounded-full bg-neon-purple mt-2 shrink-0"></span>
+                                <p>Air tidak didorong dari bawah, melainkan <strong>ditarik dari atas</strong>.</p>
+                            </li>
+                            <li class="flex gap-3">
+                                <span class="w-1.5 h-1.5 rounded-full bg-neon-purple mt-2 shrink-0"></span>
+                                <p>Tarikan ini disebabkan oleh penguapan air di daun (Transpirasi).</p>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Soal Audio -->
+                    <div class="bg-brand-card border border-brand-border rounded-3xl p-8">
+                        <h3 class="font-bold text-white mb-6">Kuis Audio</h3>
+                        <div class="space-y-6">
+                            <div>
+                                <p class="text-sm text-slate-300 mb-3">1. Apa analogi untuk fungsi Xilem?</p>
+                                <div class="space-y-2">
+                                    <div class="relative">
+                                        <input type="radio" name="qa1" id="qa1-a" class="peer q-wrong hidden">
+                                        <label for="qa1-a" class="block p-3 rounded-xl border border-brand-border bg-brand-surface hover:border-white/20 cursor-pointer text-sm transition-all">A. Pompa Air <span class="hidden icon-x float-right text-neon-red">✕</span></label>
+                                    </div>
+                                    <div class="relative">
+                                        <input type="radio" name="qa1" id="qa1-b" class="peer q-correct hidden">
+                                        <label for="qa1-b" class="block p-3 rounded-xl border border-brand-border bg-brand-surface hover:border-white/20 cursor-pointer text-sm transition-all">B. Sedotan Minuman <span class="hidden icon-check float-right text-neon-green">✓</span></label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="border-t border-brand-border pt-4">
+                                <p class="text-sm text-slate-300 mb-3">2. Apa nama proses penguapan di daun?</p>
+                                <div class="space-y-2">
+                                    <div class="relative">
+                                        <input type="radio" name="qa2" id="qa2-a" class="peer q-correct hidden">
+                                        <label for="qa2-a" class="block p-3 rounded-xl border border-brand-border bg-brand-surface hover:border-white/20 cursor-pointer text-sm transition-all">A. Transpirasi <span class="hidden icon-check float-right text-neon-green">✓</span></label>
+                                    </div>
+                                    <div class="relative">
+                                        <input type="radio" name="qa2" id="qa2-b" class="peer q-wrong hidden">
+                                        <label for="qa2-b" class="block p-3 rounded-xl border border-brand-border bg-brand-surface hover:border-white/20 cursor-pointer text-sm transition-all">B. Respirasi <span class="hidden icon-x float-right text-neon-red">✕</span></label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- === 3. KINESTETIK CONTENT === -->
+            <div id="content-kinestetik" class="tab-content space-y-8">
+                <div class="bg-brand-card border border-brand-border rounded-3xl p-8 relative overflow-hidden">
+                    <div class="flex items-center gap-4 mb-8">
+                        <div class="p-4 bg-neon-pink/10 rounded-2xl text-neon-pink border border-neon-pink/20 shadow-[0_0_20px_rgba(236,72,153,0.2)]">
+                            <i data-lucide="flask-conical" class="w-8 h-8"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-2xl font-bold text-white">Eksperimen: Uji Amilum (Sachs)</h2>
+                            <p class="text-slate-400 text-sm">Target: Membuktikan fotosintesis menghasilkan karbohidrat.</p>
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-10">
+                        <!-- Checklist -->
+                        <div class="space-y-4">
+                            <div class="relative">
+                                <input type="checkbox" id="step1" class="hidden check-step">
+                                <label for="step1" class="flex items-start gap-4 p-4 rounded-xl bg-brand-surface border border-brand-border cursor-pointer hover:border-neon-pink/50 transition-all select-none group">
+                                    <div class="step-number w-8 h-8 rounded-lg border border-slate-600 flex items-center justify-center text-sm font-bold shrink-0 transition-colors bg-brand-dark group-hover:border-neon-pink">1</div>
+                                    <div>
+                                        <span class="block text-white font-bold mb-1">Tutup Daun</span>
+                                        <span class="text-sm text-slate-400">Pilih daun sehat, tutup sebagian dengan aluminium foil. Biarkan 2 hari terkena matahari.</span>
+                                    </div>
+                                </label>
+                            </div>
+
+                            <div class="relative">
+                                <input type="checkbox" id="step2" class="hidden check-step">
+                                <label for="step2" class="flex items-start gap-4 p-4 rounded-xl bg-brand-surface border border-brand-border cursor-pointer hover:border-neon-pink/50 transition-all select-none group">
+                                    <div class="step-number w-8 h-8 rounded-lg border border-slate-600 flex items-center justify-center text-sm font-bold shrink-0 transition-colors bg-brand-dark group-hover:border-neon-pink">2</div>
+                                    <div>
+                                        <span class="block text-white font-bold mb-1">Pelarutan Klorofil</span>
+                                        <span class="text-sm text-slate-400">Rebus daun dalam air mendidih, lalu masukkan ke alkohol panas sampai pucat.</span>
+                                    </div>
+                                </label>
+                            </div>
+
+                            <div class="relative">
+                                <input type="checkbox" id="step3" class="hidden check-step">
+                                <label for="step3" class="flex items-start gap-4 p-4 rounded-xl bg-brand-surface border border-brand-border cursor-pointer hover:border-neon-pink/50 transition-all select-none group">
+                                    <div class="step-number w-8 h-8 rounded-lg border border-slate-600 flex items-center justify-center text-sm font-bold shrink-0 transition-colors bg-brand-dark group-hover:border-neon-pink">3</div>
+                                    <div>
+                                        <span class="block text-white font-bold mb-1">Uji Iodin</span>
+                                        <span class="text-sm text-slate-400">Teteskan betadine. Bagian yang terbuka akan berwarna biru tua (amilum).</span>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Result Simulator -->
+                        <div class="bg-brand-dark rounded-2xl border border-brand-border p-8 flex flex-col items-center justify-center text-center relative overflow-hidden">
+                            <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-neon-pink to-purple-600"></div>
+                            
+                            <h4 class="text-white font-bold mb-6">Hasil Pengamatan</h4>
+                            <div class="w-40 h-40 bg-white rounded-full flex items-center justify-center mb-6 relative border-8 border-slate-200 shadow-inner">
+                                <!-- Leaf Simulation -->
+                                <div class="w-20 h-32 bg-green-100 rounded-full relative overflow-hidden border border-green-200">
+                                    <!-- Bagian yang ditutup (Tetap pucat) -->
+                                    <div class="absolute top-1/3 bottom-1/3 left-0 right-0 bg-yellow-50 flex items-center justify-center border-y border-yellow-200/50">
+                                        <span class="text-[8px] text-slate-400 font-bold -rotate-90">Tertutup</span>
+                                    </div>
+                                    <!-- Bagian terbuka (Biru Gelap) -->
+                                    <div class="absolute inset-0 bg-blue-900 mix-blend-multiply opacity-80" style="clip-path: polygon(0 0, 100% 0, 100% 33%, 0 33%, 0 66%, 100% 66%, 100% 100%, 0 100%);"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="flex gap-4 text-xs">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-3 h-3 bg-blue-900 rounded-full"></span>
+                                    <span class="text-slate-300">Positif Amilum</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span class="w-3 h-3 bg-yellow-100 border border-slate-300 rounded-full"></span>
+                                    <span class="text-slate-300">Negatif</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Soal Kinestetik -->
+                <div class="bg-brand-card border border-brand-border rounded-3xl p-8">
+                    <h3 class="font-bold text-white mb-6">Laporan & Analisis</h3>
+                    <div class="space-y-6">
+                        <div>
+                            <p class="text-sm text-slate-300 mb-3">1. Mengapa bagian daun yang tertutup tidak berwarna biru tua?</p>
+                            <div class="grid md:grid-cols-1 gap-2">
+                                <div class="relative">
+                                    <input type="radio" name="qk1" id="qk1-a" class="peer q-wrong hidden">
+                                    <label for="qk1-a" class="block p-3 rounded-xl border border-brand-border bg-brand-surface hover:border-white/20 cursor-pointer text-sm transition-all">A. Klorofilnya rusak karena panas <span class="hidden icon-x float-right text-neon-red">✕</span></label>
+                                </div>
+                                <div class="relative">
+                                    <input type="radio" name="qk1" id="qk1-b" class="peer q-correct hidden">
+                                    <label for="qk1-b" class="block p-3 rounded-xl border border-brand-border bg-brand-surface hover:border-white/20 cursor-pointer text-sm transition-all">B. Tidak terjadi fotosintesis (tidak ada amilum) <span class="hidden icon-check float-right text-neon-green">✓</span></label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="border-t border-brand-border pt-4">
+                            <p class="text-sm text-slate-300 mb-3">2. Apa fungsi alkohol panas dalam eksperimen ini?</p>
+                            <div class="grid md:grid-cols-1 gap-2">
+                                <div class="relative">
+                                    <input type="radio" name="qk2" id="qk2-a" class="peer q-correct hidden">
+                                    <label for="qk2-a" class="block p-3 rounded-xl border border-brand-border bg-brand-surface hover:border-white/20 cursor-pointer text-sm transition-all">A. Melarutkan klorofil agar warna iodin terlihat <span class="hidden icon-check float-right text-neon-green">✓</span></label>
+                                </div>
+                                <div class="relative">
+                                    <input type="radio" name="qk2" id="qk2-b" class="peer q-wrong hidden">
+                                    <label for="qk2-b" class="block p-3 rounded-xl border border-brand-border bg-brand-surface hover:border-white/20 cursor-pointer text-sm transition-all">B. Mematikan sel daun <span class="hidden icon-x float-right text-neon-red">✕</span></label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="text-center text-slate-500 text-sm py-4 border-t border-brand-border">
+            <a href="index.html" class="hover:text-white transition-colors flex items-center justify-center gap-2">
+                <i data-lucide="arrow-left" class="w-4 h-4"></i> Kembali ke Beranda
+            </a>
+        </div>
+
+    </div>
+
+    <script>lucide.createIcons();</script>
+</body>
+</html>
